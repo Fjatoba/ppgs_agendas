@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPGS UFPE | Validação das Agendas de Pesquisa 2027</title>
+  <style>
+    :root {
+      --bg: #f7f7f4;
+      --panel: #ffffff;
+      --ink: #24211d;
+      --muted: #666158;
+      --line: #d9d5ca;
+      --soft: #ece9df;
+      --teal: #007c72;
+      --wine: #8a334b;
+      --gold: #b67c13;
+      --danger: #a43131;
+      --ok: #0b7a4b;
+      --shadow: 0 16px 48px rgba(36, 33, 29, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.48; }
+    button, input, select, textarea { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 247, 244, .95);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav, .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 22px;
+      padding-right: 22px;
+    }
+
+    .nav {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { font-weight: 800; letter-spacing: 0; }
+    .brand small { display: block; color: var(--muted); font-weight: 520; font-size: 13px; }
+
+    .navlinks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .navlinks a, .btn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .navlinks a:hover, .btn:hover { transform: translateY(-1px); border-color: var(--teal); }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.ghost { background: transparent; }
+    .btn.warn { border-color: #d8b262; background: #fff9e9; }
+
+    .hero {
+      background:
+        linear-gradient(120deg, rgba(0, 124, 114, .17), transparent 36%),
+        linear-gradient(245deg, rgba(138, 51, 75, .14), transparent 44%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero .wrap {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 36px;
+      align-items: center;
+      padding-top: 58px;
+      padding-bottom: 58px;
+    }
+    .eyebrow {
+      color: var(--wine);
+      text-transform: uppercase;
+      font-weight: 820;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: 0; }
+    h1 { font-size: clamp(38px, 6vw, 76px); max-width: 820px; }
+    h2 { font-size: clamp(26px, 4vw, 44px); }
+    h3 { font-size: 20px; }
+    p { color: var(--muted); }
+    .lead { font-size: 18px; max-width: 720px; margin: 20px 0 0; color: #3d3932; }
+
+    .status-stack { display: grid; gap: 14px; }
+    .status-card {
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .status-card strong { display: block; font-size: 32px; color: var(--ink); }
+    .status-card span { color: var(--muted); font-size: 14px; }
+
+    section { padding: 48px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 22px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+    .section-head p { max-width: 640px; margin: 8px 0 0; }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 5px 22px rgba(36,33,29,.04);
+    }
+
+    .callout {
+      border-left: 5px solid var(--teal);
+      background: #eff7f5;
+      padding: 16px 18px;
+      border-radius: 8px;
+      color: #244843;
+    }
+    .callout p { margin: 0; color: #244843; }
+
+    .field { display: grid; gap: 7px; margin-bottom: 14px; }
+    label { font-size: 13px; font-weight: 750; color: #4b463f; }
+    select, input[type="text"], input[type="url"], textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 11px 12px;
+      min-height: 42px;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+    .toolbar input { max-width: 360px; }
+
+    .agenda-card { border-top: 5px solid var(--teal); }
+    .agenda-card.line-2 { border-top-color: var(--wine); }
+    .agenda-card.line-3 { border-top-color: var(--gold); }
+    .agenda-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 9px;
+      background: #fbfbf8;
+      font-size: 12px;
+      color: #4d4840;
+    }
+    .pill.line-1 { border-color: rgba(0,124,114,.35); color: var(--teal); }
+    .pill.line-2 { border-color: rgba(138,51,75,.35); color: var(--wine); }
+    .pill.line-3 { border-color: rgba(182,124,19,.42); color: var(--gold); }
+
+    details {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 16px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--teal); font-size: 22px; }
+    details[open] summary::after { content: "-"; }
+    .detail-body { padding: 0 16px 16px; color: var(--muted); }
+
+    .assignment {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .assignment h3 { margin-bottom: 6px; }
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .check {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfbf8;
+      font-weight: 620;
+      color: #4c473f;
+    }
+    .check input { margin-top: 3px; }
+    .radio-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .radio-row label {
+      border: 1px solid var(--line);
+      background: #fbfbf8;
+      border-radius: 999px;
+      padding: 8px 11px;
+      cursor: pointer;
+      font-weight: 680;
+    }
+    .radio-row input { margin-right: 6px; }
+
+    .table-wrap {
+      overflow: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 880px; }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      background: #efeee9;
+      color: #48443c;
+      text-transform: uppercase;
+      font-size: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    .notice {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .ok { color: var(--ok); font-weight: 800; }
+    .danger { color: var(--danger); font-weight: 800; }
+    .muted { color: var(--muted); }
+
+    pre {
+      white-space: pre-wrap;
+      background: #24211d;
+      color: #f7f7f4;
+      border-radius: 8px;
+      padding: 16px;
+      overflow: auto;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .footer { padding: 32px 0 54px; color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .grid-2, .grid-3, .checkbox-grid { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; padding-top: 14px; padding-bottom: 14px; }
+      .navlinks { justify-content: flex-start; }
+      .section-head { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <div class="brand">
+        PPGS UFPE | Validação das Agendas 2027
+        <small>Quadro interativo para docentes e comissão</small>
+      </div>
+      <div class="navlinks">
+        <a href="#quadro">Quadro</a>
+        <a href="#validacao">Validação</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">Edital de Seleção Discente 2027</div>
+          <h1>Validação das linhas, agendas e docentes</h1>
+          <p class="lead">Página estática para docentes confirmarem sua vinculação, sugerirem ajustes pontuais e registrarem observações em um fluxo único, simples e auditável.</p>
+          <div class="toolbar">
+            <a class="btn primary" href="#validacao">Registrar feedback</a>
+            <a class="btn" href="#quadro">Consultar agendas</a>
+          </div>
+        </div>
+        <div class="status-stack">
+          <div class="status-card"><span>Linhas de pesquisa</span><strong>3</strong></div>
+          <div class="status-card"><span>Agendas preliminares</span><strong>12</strong></div>
+          <div class="status-card"><span>Acompanhamento</span><strong>Respostas centralizadas</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fluxo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Como funciona</div>
+            <h2>Fluxo recomendado</h2>
+          </div>
+          <p>O formulário público envia as contribuições para a planilha de acompanhamento da Coordenação/Comissão.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>1. Docente localiza seu nome</h3>
+            <p>O sistema mostra todas as agendas nas quais o/a docente aparece vinculado/a.</p>
+          </div>
+          <div class="card">
+            <h3>2. Docente marca concordância</h3>
+            <p>É possível confirmar, solicitar ajuste de linha, agenda, descrição, docentes ou vagas.</p>
+          </div>
+          <div class="card">
+            <h3>3. Comissão acompanha</h3>
+            <p>As respostas são consolidadas em planilha única, permitindo filtrar por docente, linha, agenda e tipo de ajuste.</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:16px">
+          <p><strong>Importante:</strong> as agendas são preliminares e têm finalidade acadêmica e organizacional. Elas não definem previamente orientador/a no ato da seleção.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quadro">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Quadro interativo</div>
+            <h2>Linhas, agendas e docentes</h2>
+          </div>
+          <p>Use os filtros para revisar a proposta preliminar. Cada agenda preserva a descrição e o critério “serão considerados aderentes”.</p>
+        </div>
+        <div class="toolbar">
+          <button class="btn primary" data-line-filter="all">Todas</button>
+          <button class="btn" data-line-filter="1">Linha 1</button>
+          <button class="btn" data-line-filter="2">Linha 2</button>
+          <button class="btn" data-line-filter="3">Linha 3</button>
+          <input id="agendaSearch" type="text" placeholder="Buscar agenda, docente ou tema">
+        </div>
+        <div id="agendaList" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="validacao">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Formulário docente</div>
+            <h2>Registrar concordância ou ajuste</h2>
+          </div>
+          <p>Selecione o nome do/a docente. O sistema exibirá as vinculações encontradas no quadro para validação pontual.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="field">
+              <label for="teacherSelect">Docente</label>
+              <select id="teacherSelect"></select>
+            </div>
+            <div class="field">
+              <label for="emailField">E-mail institucional ou contato</label>
+              <input id="emailField" type="text" placeholder="opcional, mas recomendado">
+            </div>
+            <div class="notice">
+              As respostas serão encaminhadas à Coordenação/Comissão para consolidação da proposta final.
+            </div>
+          </div>
+          <div class="card">
+            <h3>Legenda das opções</h3>
+            <p><strong>De acordo:</strong> docente confirma linha, agenda e descrição.</p>
+            <p><strong>De acordo com ajustes:</strong> docente aceita a vinculação, mas sugere alteração pontual.</p>
+            <p><strong>Não reconheço a vinculação:</strong> docente solicita retirada ou reclassificação substantiva.</p>
+          </div>
+        </div>
+        <form id="feedbackForm" style="margin-top:16px">
+          <div id="assignments"></div>
+          <div class="toolbar">
+            <button class="btn primary" type="submit">Enviar feedback</button>
+            <button class="btn ghost" type="button" id="clearDraft">Limpar formulário</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        Fonte de conteúdo: proposta preliminar de agendas de pesquisa para o Edital 2027 do PPGS/UFPE.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Para conectar ao Google Sheets, substitua o valor abaixo pela URL do Web app do Apps Script.
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwF_lEQsX3UPpVQZQ6Xz40WNyWsyPmVlHEnvPeMbR8z9hDr2Dhvt_xSvxd5pvwUzhne/exec";
+
+    const agendas = [
+      {
+        lineId: 1,
+        line: "Linha 1 - Teoria Social, Cultura, Educação e Epistemologias Críticas",
+        agenda: "1.1 - Teoria social, pensamento social, colonialidade e Sul Global",
+        teachers: ["Aristeu Portela Júnior", "Bruno Ferreira Freire Andrade Lira", "Gabriel Moura Peters", "Joanildo Albuquerque Burity", "Paulo Henrique Martins de Albuquerque", "Breno Fontes"],
+        description: "Esta agenda acolhe projetos voltados à teoria sociológica, pensamento social brasileiro, latino-americano, caribenho, africano e diaspórico, teorias críticas, sociologia relacional, colonialidade, decolonialidade, religião, poder e epistemologias do Sul Global.",
+        adherent: "Serão considerados aderentes projetos que tenham como eixo central a análise teórica, epistemológica ou histórico-intelectual de problemas sociológicos contemporâneos."
+      },
+      {
+        lineId: 1,
+        line: "Linha 1 - Teoria Social, Cultura, Educação e Epistemologias Críticas",
+        agenda: "1.2 - Educação, ensino de sociologia, ações afirmativas e pedagogias críticas",
+        teachers: ["Aristeu Portela Júnior", "Bruno Ferreira Freire Andrade Lira", "Joanildo Albuquerque Burity", "Leonardo Nóbrega da Silva", "Louise Claudino Maciel"],
+        description: "Esta agenda contempla projetos sobre educação, ensino de sociologia, práticas formativas, formação docente, currículo, pedagogias críticas, afropedagogias, educação decolonial e popular, circulação de saberes e produção de conhecimento em contextos educacionais. Também acolhe projetos sobre ações afirmativas quando o foco principal estiver nos seus efeitos educacionais, pedagógicos, curriculares, epistemológicos ou formativos.",
+        adherent: "Serão considerados aderentes projetos que analisem ações afirmativas como parte de processos educacionais e formativos, especialmente quando articulados ao ensino, à formação, ao currículo, às pedagogias críticas, às epistemologias do Sul, às relações raciais na educação ou à democratização da universidade como espaço de produção de saber."
+      },
+      {
+        lineId: 1,
+        line: "Linha 1 - Teoria Social, Cultura, Educação e Epistemologias Críticas",
+        agenda: "1.3 - Cultura, arte, comunicação, gosto, ideias e intelectuais",
+        teachers: ["Leonardo Nóbrega da Silva", "Louise Claudino Maciel", "Paula Manuella Silva de Santana", "Paulo Marcondes Ferreira Soares"],
+        description: "Esta agenda acolhe projetos sobre sociologia da cultura, arte, literatura, cinema, música, artes visuais, comunicação, mercado editorial, gosto, consumo cultural, circulação de ideias, intelectuais, história das ciências sociais, etnomídia e modernidades alternativas.",
+        adherent: "Serão considerados aderentes projetos que tenham como objeto principal práticas culturais, produção simbólica, mediações estéticas ou circulação social do conhecimento."
+      },
+      {
+        lineId: 1,
+        line: "Linha 1 - Teoria Social, Cultura, Educação e Epistemologias Críticas",
+        agenda: "1.4 - Redes sociais, poder, urbanidade e sociologia relacional",
+        teachers: ["Breno Augusto Souto Maior Fontes", "Paulo Henrique Martins de Albuquerque"],
+        description: "Esta agenda contempla projetos sobre redes sociais, sociologia urbana, poder, sociologia relacional e formas de organização social.",
+        adherent: "Serão considerados aderentes projetos cujo eixo principal seja relacional, urbano ou teórico-analítico."
+      },
+      {
+        lineId: 2,
+        line: "Linha 2 - Processos Políticos, Reprodução Social e Diferenças",
+        agenda: "2.1 - Saúde, cuidado, corpo, afetos, morte e bem-estar",
+        teachers: ["Artur Fragoso de Albuquerque Perrusi", "Eliane Maria Monteiro da Fonte", "Lucas Faial Soneghet", "Mercês de Fátima dos Santos Silva"],
+        description: "Esta agenda acolhe projetos sobre sociologia da saúde, saúde coletiva, saúde mental, felicidade, cuidado, corpo, emoções, afetos, morte e morrer, cuidados de fim de vida, cuidados paliativos, doença, narrativas e processos sociais associados ao sofrimento, bem-estar e cuidado.",
+        adherent: "Serão considerados aderentes projetos que analisem saúde e cuidado como fenômenos sociais, culturais, políticos ou institucionais."
+      },
+      {
+        lineId: 2,
+        line: "Linha 2 - Processos Políticos, Reprodução Social e Diferenças",
+        agenda: "2.2 - Crime, violência, mercados ilícitos, segurança, drogas e juventudes",
+        teachers: ["José Luiz de Amorim Ratton Júnior", "Marcílio Dantas Brandão"],
+        description: "Esta agenda contempla projetos sobre crime, violência, segurança pública, mercados ilícitos, drogas, juventudes, políticas de segurança, políticas sobre drogas, participação popular, políticas culturais e dinâmicas institucionais associadas ao controle social.",
+        adherent: "Serão considerados aderentes projetos que apresentem recorte sociológico claro sobre violência, conflito, ilegalismos, políticas públicas ou juventudes."
+      },
+      {
+        lineId: 2,
+        line: "Linha 2 - Processos Políticos, Reprodução Social e Diferenças",
+        agenda: "2.3 - Estado, políticas públicas, cidadania, participação e desigualdades",
+        teachers: ["Francisco Jatobá de Andrade", "Gustavo Gomes da Costa Santos", "José Luiz de Amorim Ratton Júnior", "Marcílio Dantas Brandão", "Artur Fragoso de Albuquerque Perrusi"],
+        description: "Esta agenda acolhe projetos sobre Estado, políticas públicas, cidadania, ação coletiva, participação, democracia, autoritarismos, estratificação, mobilidade social, métodos quantitativos aplicados às desigualdades e avaliação de políticas.",
+        adherent: "Serão considerados aderentes projetos que articulem processos políticos, desenho institucional e reprodução ou enfrentamento de desigualdades."
+      },
+      {
+        lineId: 2,
+        line: "Linha 2 - Processos Políticos, Reprodução Social e Diferenças",
+        agenda: "2.4 - Raça, gênero, sexualidade, ações afirmativas e marcadores sociais da diferença",
+        teachers: ["Francisco Jatobá de Andrade", "Gustavo Gomes da Costa Santos", "Lucas Faial Soneghet"],
+        description: "Esta agenda contempla projetos sobre relações raciais, gênero, sexualidade, ações afirmativas, interseccionalidade, marcadores sociais da diferença, estratificação, mobilidade social, desigualdades, cidadania, reconhecimento, redistribuição, direitos e políticas públicas de equidade.",
+        adherent: "Serão considerados aderentes projetos que analisem ações afirmativas como política pública, mecanismo de enfrentamento de desigualdades, tecnologia institucional de equidade ou objeto de disputa política e jurídica, especialmente quando articulados a raça, gênero, sexualidade, classe, deficiência, geração, território ou outros marcadores sociais da diferença."
+      },
+      {
+        lineId: 3,
+        line: "Linha 3 - Natureza, Territorialidades e Trabalho",
+        agenda: "3.1 - Natureza, crise climática, ecossocialismo, política ambiental e conservação",
+        teachers: ["Emilio de Britto Negreiros", "Cristiano Wellington Noberto Ramalho", "Cynthia Xavier de Carvalho"],
+        description: "Esta agenda acolhe projetos sobre sociologia da natureza, crise climática, ecossocialismo, política ambiental, movimentos ambientalistas, unidades de conservação, relação sociedade-natureza, conflitos socioambientais e desenvolvimento.",
+        adherent: "Serão considerados aderentes projetos que articulem processos sociais, ambientais e políticos na análise das relações entre natureza, território e desigualdades."
+      },
+      {
+        lineId: 3,
+        line: "Linha 3 - Natureza, Territorialidades e Trabalho",
+        agenda: "3.2 - Trabalho, classes, ofícios, sindicalismo, cooperativismo e reprodução social",
+        teachers: ["Márcio de Aguiar Vasconcelos Moneta", "Sidartha Sória e Silva", "Josefa Salete Barbosa Cavalcanti", "Cristiano Wellington Noberto Ramalho"],
+        description: "Esta agenda contempla projetos sobre sociologia do trabalho, classes sociais, experiência de classe, cultura de classe, ofícios, sindicalismo, trabalho associado, cooperativismo, autogestão, dominação, emancipação, teoria marxista, reprodução social, divisão sexual do trabalho e políticas públicas de trabalho e renda.",
+        adherent: "Serão considerados aderentes projetos que tenham como objeto principal relações de trabalho, formas de organização coletiva, exploração, precarização ou emancipação social."
+      },
+      {
+        lineId: 3,
+        line: "Linha 3 - Natureza, Territorialidades e Trabalho",
+        agenda: "3.3 - Ruralidades, agricultura, agroecologia, alimentos e desenvolvimento rural",
+        teachers: ["Andrea Lorena Butto Zarzar", "Cynthia Xavier de Carvalho", "Josefa Salete Barbosa Cavalcanti"],
+        description: "Esta agenda acolhe projetos sobre sociologia rural, antropologia rural, agricultura familiar, agroecologia, economia rural, economia agrária, desenvolvimento rural, sociedades camponesas, globalização da agricultura e dos alimentos, pesca, socioantropologia marítima, povos e comunidades tradicionais.",
+        adherent: "Serão considerados aderentes projetos que articulem ruralidades, territorialidades, produção alimentar, desigualdades e modos de vida."
+      },
+      {
+        lineId: 3,
+        line: "Linha 3 - Natureza, Territorialidades e Trabalho",
+        agenda: "3.4 - Gênero, feminismo, agricultura familiar, trabalho e reprodução social",
+        teachers: ["Andrea Lorena Butto Zarzar", "Márcio de Aguiar Vasconcelos Moneta"],
+        description: "Esta agenda contempla projetos sobre gênero, feminismo, mulheres, agricultura familiar, divisão sexual do trabalho, trabalho e gênero, reprodução social, economia feminista, agroecologia e políticas públicas.",
+        adherent: "Serão considerados aderentes projetos que analisem a articulação entre desigualdades de gênero, trabalho, território, produção/reprodução social e políticas de equidade."
+      }
+    ];
+
+    const uniqueTeachers = [...new Set(agendas.flatMap(a => a.teachers))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    let activeLine = "all";
+
+    const agendaList = document.getElementById("agendaList");
+    const agendaSearch = document.getElementById("agendaSearch");
+    const teacherSelect = document.getElementById("teacherSelect");
+    const assignments = document.getElementById("assignments");
+
+    function getEndpoint() {
+      return DEFAULT_APPS_SCRIPT_URL.includes("COLE_A_URL") ? "" : DEFAULT_APPS_SCRIPT_URL;
+    }
+
+    function renderAgendas() {
+      const q = agendaSearch.value.trim().toLowerCase();
+      agendaList.innerHTML = "";
+      agendas
+        .filter(a => activeLine === "all" || String(a.lineId) === activeLine)
+        .filter(a => !q || `${a.line} ${a.agenda} ${a.teachers.join(" ")} ${a.description} ${a.adherent}`.toLowerCase().includes(q))
+        .forEach(a => {
+          const card = document.createElement("article");
+          card.className = `card agenda-card line-${a.lineId}`;
+          card.innerHTML = `
+            <span class="pill line-${a.lineId}">${a.line}</span>
+            <h3 style="margin-top:10px">${a.agenda}</h3>
+            <div class="agenda-meta">${a.teachers.map(t => `<span class="pill">${t}</span>`).join("")}</div>
+            <details>
+              <summary>Descrição e aderência</summary>
+              <div class="detail-body">
+                <p><strong>Descrição:</strong> ${a.description}</p>
+                <p><strong>Projetos considerados aderentes:</strong> ${a.adherent}</p>
+              </div>
+            </details>
+          `;
+          agendaList.appendChild(card);
+        });
+    }
+
+    function populateTeachers() {
+      teacherSelect.innerHTML = `<option value="">Selecione seu nome</option>` + uniqueTeachers.map(t => `<option>${t}</option>`).join("");
+    }
+
+    function renderAssignments() {
+      const teacher = teacherSelect.value;
+      assignments.innerHTML = "";
+      if (!teacher) {
+        assignments.innerHTML = `<div class="notice">Selecione o nome do/a docente para carregar as vinculações.</div>`;
+        return;
+      }
+      const matches = agendas.filter(a => a.teachers.includes(teacher));
+      if (!matches.length) {
+        assignments.innerHTML = `<div class="notice">Nenhuma vinculação encontrada para este nome.</div>`;
+        return;
+      }
+      matches.forEach((a, i) => {
+        const id = `a${i}`;
+        const div = document.createElement("div");
+        div.className = "assignment";
+        div.dataset.line = a.line;
+        div.dataset.agenda = a.agenda;
+        div.innerHTML = `
+          <span class="pill line-${a.lineId}">${a.line}</span>
+          <h3 style="margin-top:10px">${a.agenda}</h3>
+          <p><strong>Descrição:</strong> ${a.description}</p>
+          <p><strong>Projetos considerados aderentes:</strong> ${a.adherent}</p>
+
+          <div class="field">
+            <label>Parecer geral sobre esta vinculação</label>
+            <div class="radio-row">
+              <label><input type="radio" name="${id}-parecer" value="De acordo" checked> De acordo</label>
+              <label><input type="radio" name="${id}-parecer" value="De acordo com ajustes"> De acordo com ajustes</label>
+              <label><input type="radio" name="${id}-parecer" value="Não reconheço a vinculação"> Não reconheço a vinculação</label>
+            </div>
+          </div>
+
+          <div class="checkbox-grid">
+            <label class="check"><input type="checkbox" value="Ajustar linha"> Solicito ajuste na linha</label>
+            <label class="check"><input type="checkbox" value="Ajustar agenda"> Solicito ajuste na agenda</label>
+            <label class="check"><input type="checkbox" value="Ajustar descrição"> Solicito ajuste na descrição</label>
+            <label class="check"><input type="checkbox" value="Ajustar docentes/vagas"> Solicito ajuste em docentes ou vagas</label>
+          </div>
+
+          <div class="field">
+            <label>Comentário pontual</label>
+            <textarea placeholder="Indique o ajuste sugerido, trecho a alterar, inclusão/exclusão de descritor ou observação sobre disponibilidade."></textarea>
+          </div>
+        `;
+        assignments.appendChild(div);
+      });
+    }
+
+    async function sendToGoogleSheet(item) {
+      const url = getEndpoint();
+      if (!url) throw new Error("Endpoint não configurado.");
+      const body = new URLSearchParams(item);
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body
+      });
+      return { ok: true };
+    }
+
+    document.querySelectorAll("[data-line-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-line-filter]").forEach(b => b.classList.remove("primary"));
+        btn.classList.add("primary");
+        activeLine = btn.dataset.lineFilter;
+        renderAgendas();
+      });
+    });
+
+    agendaSearch.addEventListener("input", renderAgendas);
+    teacherSelect.addEventListener("change", renderAssignments);
+
+    document.getElementById("feedbackForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const teacher = teacherSelect.value;
+      if (!teacher) {
+        alert("Selecione o nome do/a docente antes de enviar.");
+        return;
+      }
+      const email = document.getElementById("emailField").value.trim();
+      const timestamp = new Date().toISOString();
+      const items = [...assignments.querySelectorAll(".assignment")].map((node, idx) => {
+        const parecer = node.querySelector(`input[name="a${idx}-parecer"]:checked`)?.value || "";
+        const ajustes = [...node.querySelectorAll(`input[type="checkbox"]:checked`)].map(c => c.value).join("; ");
+        const comentario = node.querySelector("textarea").value.trim();
+        return {
+          timestamp,
+          docente: teacher,
+          email,
+          linha: node.dataset.line,
+          agenda: node.dataset.agenda,
+          parecer,
+          ajustes,
+          comentario,
+          origem: "GitHub Pages"
+        };
+      });
+      const submitButton = event.submitter;
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Enviando...";
+      }
+      try {
+        for (const item of items) await sendToGoogleSheet(item);
+        alert("Feedback enviado com sucesso. Obrigado pela contribuição.");
+        renderAssignments();
+      } catch (error) {
+        alert("O envio ainda não está habilitado ou falhou. Por favor, avise a Coordenação/Comissão.");
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = "Enviar feedback";
+        }
+      }
+    });
+
+    document.getElementById("clearDraft").addEventListener("click", () => renderAssignments());
+
+    populateTeachers();
+    renderAgendas();
+    renderAssignments();
+  </script>
+</body>
+</html>
